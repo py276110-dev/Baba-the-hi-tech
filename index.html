@@ -1,1 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baba High Tech – Premium Mobile Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0f172a;
+      --card:    #1e293b;
+      --border:  #334155;
+      --accent:  #22c55e;
+      --accent2: #16a34a;
+      --yellow:  #fbbf24;
+      --red:     #ef4444;
+      --text:    #f1f5f9;
+      --muted:   #94a3b8;
+      --radius:  14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+    a { text-decoration: none; color: inherit; }
 
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(34,197,94,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,197,94,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,23,42,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1200px; margin: auto; padding: 0 20px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; letter-spacing:-.5px; }
+    .logo span { color: var(--accent); }
+    .nav-badge {
+      background: var(--accent); color: #0f172a;
+      font-size:.7rem; font-weight:700; padding:3px 10px;
+      border-radius:20px; letter-spacing:.5px; text-transform:uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative; z-index:1;
+      max-width:1200px; margin:auto;
+      padding:90px 20px 70px; text-align:center;
+    }
+    .hero-kicker {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.3);
+      color:var(--accent); font-size:.8rem; font-weight:600;
+      padding:6px 16px; border-radius:40px; letter-spacing:1px;
+      text-transform:uppercase; margin-bottom:24px;
+      animation:fadeUp .6s ease both;
+    }
+    .hero-kicker::before { content:'●'; font-size:.5rem; animation:pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero h1 {
+      font-size:clamp(2.4rem,6vw,4.5rem); font-weight:800;
+      line-height:1.1; letter-spacing:-1.5px; margin-bottom:20px;
+      animation:fadeUp .7s ease .1s both;
+    }
+    .hero h1 .hl { color:var(--accent); }
+    .hero p {
+      max-width:560px; margin:0 auto 36px;
+      color:var(--muted); font-size:1.1rem; line-height:1.7;
+      animation:fadeUp .7s ease .2s both;
+    }
+    .hero-btns {
+      display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+      animation:fadeUp .7s ease .3s both;
+    }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:10px;
+      background:var(--accent); color:#0f172a;
+      font-weight:700; font-size:1rem; padding:14px 28px; border-radius:40px;
+      transition:transform .2s, box-shadow .2s, background .2s;
+      box-shadow:0 0 30px rgba(34,197,94,.3);
+    }
+    .btn-primary:hover { background:var(--accent2); transform:translateY(-2px); box-shadow:0 0 40px rgba(34,197,94,.5); }
+    .btn-outline {
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid var(--border); color:var(--text);
+      font-weight:600; font-size:1rem; padding:14px 28px; border-radius:40px;
+      transition:border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color:var(--accent); background:rgba(34,197,94,.05); }
+    .hero-stats {
+      display:flex; justify-content:center; gap:40px; margin-top:56px;
+      flex-wrap:wrap; animation:fadeUp .7s ease .4s both;
+    }
+    .stat { text-align:center; }
+    .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); }
+    .stat-label { font-size:.82rem; color:var(--muted); margin-top:2px; }
+
+    /* ── SECTION ── */
+    section { position:relative; z-index:1; }
+    .section-inner { max-width:1200px; margin:auto; padding:80px 20px; }
+    .section-tag {
+      display:inline-block;
+      background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.25);
+      color:var(--accent); font-size:.72rem; font-weight:700;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:5px 14px; border-radius:30px; margin-bottom:14px;
+    }
+    .section-title { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800; letter-spacing:-1px; margin-bottom:10px; }
+    .section-sub { color:var(--muted); font-size:1rem; max-width:520px; }
+
+    /* ── FILTER ── */
+    .filter-wrap { display:flex; gap:10px; flex-wrap:wrap; margin:36px 0 28px; }
+    .filter-btn {
+      background:var(--card); border:1px solid var(--border);
+      color:var(--muted); font-size:.85rem; font-weight:600;
+      padding:8px 18px; border-radius:30px; cursor:pointer; transition:all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background:var(--accent); border-color:var(--accent); color:#0f172a;
+    }
+
+    /* ── GRID ── */
+    .product-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+      gap:20px;
+    }
+
+    /* ═══════════════════════════════════════════
+       PRODUCT CARD  — Flipkart-style upgrade
+    ═══════════════════════════════════════════ */
+    .product-card {
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      cursor:pointer;
+      transition:box-shadow .28s ease, transform .28s cubic-bezier(.22,.68,0,1.2);
+      position:relative;
+      text-decoration:none;
+      color:#111;
+    }
+    .product-card:hover {
+      box-shadow:0 8px 32px rgba(0,0,0,.18);
+      transform:translateY(-4px);
+    }
+
+    /* Tag badge */
+    .card-tag {
+      position:absolute; top:10px; left:10px; z-index:6;
+      font-size:.62rem; font-weight:900; letter-spacing:1px;
+      text-transform:uppercase; padding:4px 10px; border-radius:4px;
+    }
+    .tag-HOT  { background:#ff3d00; color:#fff; }
+    .tag-SALE { background:#ff9100; color:#fff; }
+    .tag-BEST { background:#6c5ce7; color:#fff; }
+    .tag-NEW  { background:#0ea5e9; color:#fff; }
+
+    /* ── Image area ── */
+    .card-gallery {
+      position:relative;
+      width:100%;
+      aspect-ratio:1/1;
+      background:#f5f5f5;
+      overflow:hidden;
+      user-select:none;
+    }
+    .g-slides-track {
+      display:flex;
+      width:100%;
+      height:100%;
+      transition:transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .g-slide {
+      min-width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      flex-shrink:0;
+    }
+    .g-slide img {
+      width:100%; height:100%;
+      object-fit:contain;
+      transition:transform .45s ease;
+      pointer-events:none;
+    }
+    .product-card:hover .g-slide.active img { transform:scale(1.06); }
+
+    /* Slider arrows */
+    .g-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      z-index:8; width:28px; height:28px; border-radius:50%;
+      background:rgba(255,255,255,.92); border:1px solid #e0e0e0;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; opacity:0;
+      transition:opacity .2s, background .2s;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);
+      font-size:.75rem; color:#444;
+    }
+    .g-arrow-prev { left:8px; }
+    .g-arrow-next { right:8px; }
+    .card-gallery:hover .g-arrow { opacity:1; }
+    .g-arrow:hover { background:#fff; }
+
+    /* Dots */
+    .card-dots {
+      position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+      display:flex; gap:5px; z-index:6;
+    }
+    .card-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:rgba(0,0,0,.22); border:none; padding:0; cursor:pointer;
+      transition:background .2s, transform .2s;
+    }
+    .card-dot.active { background:#2874f0; transform:scale(1.4); }
+
+    /* Image count pill */
+    .img-count {
+      position:absolute; bottom:8px; right:10px; z-index:6;
+      background:rgba(0,0,0,.45); color:#fff;
+      font-size:.62rem; font-weight:700; padding:2px 7px;
+      border-radius:10px; letter-spacing:.3px;
+    }
+
+    /* ── Thumbnail strip ── */
+    .thumb-strip {
+      display:flex; gap:6px; padding:8px 12px;
+      background:#fafafa; border-bottom:1px solid #f0f0f0;
+      overflow-x:auto; scrollbar-width:none;
+    }
+    .thumb-strip::-webkit-scrollbar { display:none; }
+    .thumb-btn {
+      flex-shrink:0; width:44px; height:44px;
+      border:2px solid transparent; border-radius:6px;
+      overflow:hidden; cursor:pointer; background:#f5f5f5;
+      transition:border-color .18s;
+      padding:0;
+    }
+    .thumb-btn.active { border-color:#2874f0; }
+    .thumb-btn img { width:100%; height:100%; object-fit:contain; }
+
+    /* ── Info body ── */
+    .card-info {
+      padding:12px 14px 14px;
+      flex:1; display:flex; flex-direction:column; gap:0;
+      background:#fff;
+    }
+
+    /* Name */
+    .card-name {
+      font-family:'DM Sans', sans-serif;
+      font-size:.92rem; font-weight:700;
+      color:#212121; line-height:1.35; margin-bottom:8px;
+      display:-webkit-box; -webkit-line-clamp:2;
+      -webkit-box-orient:vertical; overflow:hidden;
+    }
+
+    /* Specs pills */
+    .spec-row {
+      display:flex; flex-wrap:wrap; gap:5px;
+      margin-bottom:10px;
+    }
+    .spec-chip {
+      font-size:.65rem; font-weight:600; letter-spacing:.2px;
+      background:#f0f4ff; color:#2874f0;
+      border:1px solid #d0e0ff;
+      padding:3px 8px; border-radius:4px;
+      white-space:nowrap;
+    }
+
+    /* Price row */
+    .price-row {
+      display:flex; align-items:center; gap:8px;
+      flex-wrap:wrap; margin-bottom:4px;
+    }
+    .price-now {
+      font-family:'Syne',sans-serif;
+      font-size:1.2rem; font-weight:800; color:#212121;
+    }
+    .price-old {
+      font-size:.82rem; color:#878787;
+      text-decoration:line-through;
+    }
+    .price-disc {
+      font-size:.78rem; font-weight:800; color:#388e3c;
+    }
+
+    /* WA button */
+    .card-btn {
+      margin-top:auto; padding-top:10px;
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      background:#25d366; color:#fff;
+      font-weight:700; font-size:.82rem;
+      padding:10px 10px; border-radius:6px;
+      transition:background .2s, transform .15s;
+      letter-spacing:.2px;
+    }
+    .card-btn:hover { background:#1ebe5d; transform:scale(1.015); }
+    .card-btn svg { flex-shrink:0; }
+
+    /* ── TRUST ── */
+    .trust-section { background:rgba(30,41,59,.4); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .trust-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px; }
+    .trust-card {
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+      padding:28px 22px; display:flex; flex-direction:column; gap:12px;
+      transition:border-color .2s;
+    }
+    .trust-card:hover { border-color:rgba(34,197,94,.4); }
+    .trust-icon {
+      font-size:1.8rem; width:52px; height:52px;
+      background:rgba(34,197,94,.1); border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .trust-card h3 { color:var(--text); font-size:1rem; font-weight:700; }
+    .trust-card p { color:var(--muted); font-size:.85rem; line-height:1.6; }
+
+    /* ── CTA ── */
+    .cta-section { text-align:center; }
+    .cta-box {
+      background:linear-gradient(135deg,rgba(34,197,94,.12) 0%,rgba(15,23,42,0) 60%);
+      border:1px solid rgba(34,197,94,.2); border-radius:24px;
+      padding:64px 32px; max-width:680px; margin:auto;
+    }
+    .cta-box h2 { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; letter-spacing:-1px; margin-bottom:14px; color:var(--text); }
+    .cta-box p { color:var(--muted); font-size:1rem; line-height:1.7; margin-bottom:32px; }
+    .wa-big-btn {
+      display:inline-flex; align-items:center; gap:14px;
+      background:#25d366; color:#fff; font-weight:800; font-size:1.1rem;
+      padding:16px 34px; border-radius:50px;
+      box-shadow:0 0 40px rgba(37,211,102,.35);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .wa-big-btn:hover { transform:translateY(-3px); box-shadow:0 0 60px rgba(37,211,102,.5); }
+    .wa-big-btn svg { width:26px; height:26px; }
+
+    /* ── WA FLOAT ── */
+    .wa-float {
+      position:fixed; bottom:24px; right:24px; z-index:999;
+      background:#25d366; color:#fff;
+      width:60px; height:60px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(37,211,102,.5);
+      transition:transform .2s, box-shadow .2s;
+      animation:bounceIn 1s ease 1s both;
+    }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,.7); }
+    .wa-float svg { width:30px; height:30px; }
+    .wa-tooltip {
+      position:absolute; right:72px;
+      background:var(--card); border:1px solid var(--border);
+      color:var(--text); font-size:.8rem; font-weight:600;
+      padding:6px 14px; border-radius:8px; white-space:nowrap;
+      pointer-events:none; opacity:0; transform:translateX(8px);
+      transition:opacity .2s, transform .2s;
+    }
+    .wa-float:hover .wa-tooltip { opacity:1; transform:translateX(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top:1px solid var(--border); text-align:center;
+      padding:32px 20px; color:var(--muted); font-size:.85rem;
+      position:relative; z-index:1;
+    }
+    footer strong { color:var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes bounceIn { 0%{opacity:0;transform:scale(.5)} 70%{transform:scale(1.1)} 100%{opacity:1;transform:scale(1)} }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:600px) {
+      .hero { padding:60px 16px 50px; }
+      .hero-stats { gap:24px; }
+      .section-inner { padding:60px 16px; }
+      .product-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+      .card-name { font-size:.82rem; }
+      .price-now { font-size:1.05rem; }
+      .card-btn { font-size:.75rem; padding:9px 8px; }
+      .thumb-btn { width:36px; height:36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOAT WA -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="wa-tooltip">Chat with us!</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.522 3.658 1.432 5.168L2 22l4.918-1.418A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.952 7.952 0 01-4.354-1.294l-.31-.196-3.218.928.896-3.1-.215-.33A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+</a>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <div class="logo">Baba <span>High Tech</span></div>
+    <span class="nav-badge">📱 Mobile Shop</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">Best Prices in Town</div>
+  <h1>Your Premium <span class="hl">Mobile</span><br>Destination</h1>
+  <p>Top brands. Unbeatable prices. Trusted by thousands of happy customers. Order on WhatsApp — fast delivery guaranteed.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" id="heroWaBtn" href="#" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.522 3.658 1.432 5.168L2 22l4.918-1.418A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.952 7.952 0 01-4.354-1.294l-.31-.196-3.218.928.896-3.1-.215-.33A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+      Order on WhatsApp
+    </a>
+    <a class="btn-outline" href="#products">Browse Products ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products Available</div></div>
+    <div class="stat"><div class="stat-num">2K+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Genuine Products</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Our Collection</span>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">Hand-picked deals updated daily. Click any product to order instantly via WhatsApp.</p>
+    </div>
+    <div class="filter-wrap" id="filterBar"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-section">
+  <div class="section-inner">
+    <div class="trust-grid reveal">
+      <div class="trust-card"><div class="trust-icon">✅</div><h3>100% Genuine</h3><p>Every product is original and sourced directly from authorized distributors. No fakes, ever.</p></div>
+      <div class="trust-card"><div class="trust-icon">💰</div><h3>Best Price Guarantee</h3><p>Found it cheaper elsewhere? We'll match the price. We never let you down on deals.</p></div>
+      <div class="trust-card"><div class="trust-icon">⚡</div><h3>Fast Delivery</h3><p>Order via WhatsApp and get your product delivered quickly. Same-day available locally.</p></div>
+      <div class="trust-card"><div class="trust-icon">🔧</div><h3>After-Sale Support</h3><p>We don't disappear after the sale. Chat with us anytime for help, advice, or returns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner reveal">
+    <div class="cta-box">
+      <h2>Ready to Order?<br>Let's Chat 👇</h2>
+      <p>Message us on WhatsApp and get a response within minutes. We'll help you find the perfect device at the best price.</p>
+      <a class="wa-big-btn" id="ctaWaBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03
